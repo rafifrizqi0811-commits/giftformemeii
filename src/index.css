@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Slideshow shell */
+.slider-viewport{width:100vw;height:100vh;overflow:hidden;position:relative;background-image:linear-gradient(to bottom,#fff0f6,#ffe4ee);}
+.slider-track{height:100%;display:flex;transition:transform .45s ease;}
+.slide{width:100vw;height:100vh;flex:0 0 100vw;}
+
+/* Center helpers */
+.center{display:flex;align-items:center;justify-content:center}
+
+/* Mask edges for gallery */
+.mask-edges {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+/* Petals (front) */
+.petal {
+  position: absolute;
+  top: -10vh;
+  width: 16px;
+  height: 14px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+  background: #ff7aa6;
+  opacity: .9;
+  z-index: 60;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.petal::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 12px; height: 10px;
+  border-radius: 50% 50% 50% 0;
+  background: #ffd1e2;
+  transform: rotate(-12deg);
+}
+@keyframes fall {
+  0%   { transform: translateY(-10vh) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Fade helpers */
+.fade-in { animation: fin 1s ease forwards; }
+.fade-out { animation: fout 1s ease forwards; }
+@keyframes fin { from{opacity:0} to{opacity:1} }
+@keyframes fout { from{opacity:1} to{opacity:0} }
